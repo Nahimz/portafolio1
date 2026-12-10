@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nahim Chavez · Portafolio</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=11">
+</head>
+<body>
+<main class="scene" id="scene" aria-label="Reproductor interactivo con el portafolio de Nahim Chavez">
+  <div class="wrap" id="wrap">
+    <div class="floor"></div>
+    <div class="player" id="player">
+      <div class="face front">
+        <div class="screen">
+          <div class="boot" id="boot" aria-label="Cargando">
+            <svg class="note" viewBox="0 0 48 48" aria-hidden="true"><path d="M18 34V12l18-4v22"/><circle cx="13" cy="34" r="5"/><circle cx="31" cy="30" r="5"/></svg>
+            <div class="load"><span></span></div>
+            <small class="credit">Developed by Nahim Chavez</small>
+          </div>
+          <nav class="tabs" id="tabs"></nav>
+          <div class="view" id="view" tabindex="0"></div>
+          <div class="toast" id="toast"></div><div class="toast" id="lockv"></div>
+        </div>
+        <div class="pad">
+          <button class="k up" data-k="up" aria-label="Subir">▲</button>
+          <button class="k left" data-k="left" aria-label="Izquierda">◀</button>
+          <button class="k ok" data-k="ok" aria-label="Abrir"></button>
+          <button class="k right" data-k="right" aria-label="Derecha">▶</button>
+          <button class="k down" data-k="down" aria-label="Bajar">▼</button>
+        </div>
+        <div class="row">
+          <button class="pill" data-k="back">Atrás</button>
+          <span class="led"></span>
+          <button class="pill" data-k="home">Inicio</button>
+        </div>
+      </div>
+      <div class="face back"></div>
+      <div class="hw top"><span class="hold" id="hold" title="Bloqueo"><i></i></span><span class="jack" title="Audífonos"></span></div>
+      <div class="hw bottom"><span class="grl"></span><span class="dock" title="Conector"></span><span class="grl"></span></div>
+      <div class="hw ls"><button class="vol" data-v="1" aria-label="Subir volumen"></button><button class="vol" data-v="-1" aria-label="Bajar volumen"></button></div>
+      <div class="hw rs"></div>
+    </div>
+  </div>
+  <div class="guide" id="guide" aria-live="polite"></div>
+</main>
+<script src="js/data.js?v=11"></script>
+<script src="js/app.js?v=11"></script>
+</body>
+</html>
