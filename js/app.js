@@ -57,7 +57,13 @@ function renderFlow(top, n) {
   updProg();
 }
 
-const K = (s) => s.split(' ').map(x => `<kbd>${x}</kbd>`).join('');
+const svg = (p, s = 10) => `<svg viewBox="0 0 10 10" width="${s}" height="${s}" fill="currentColor" aria-hidden="true"><path d="${p}"/></svg>`;
+const ICONS = {
+  '▲': svg('M5 1.5 9 8H1z'), '▼': svg('M1 2h8L5 8.5z'),
+  '◀': svg('M8 1v8L1.5 5z'), '▶': svg('M2 1v8l6.5-4z'),
+  '●': svg('M5 1.5a3.5 3.5 0 1 0 0 7a3.5 3.5 0 1 0 0-7z')
+};
+const K = (s) => s.split(' ').map(x => `<kbd>${ICONS[x] || x}</kbd>`).join('');
 function guide(n) {
   const sub = stack.length > 1;
   const g = zone === 'tabs' ? [['◀ ▶', 'Cambiar pestaña'], ['▼', 'Entrar']]
@@ -66,6 +72,13 @@ function guide(n) {
     : n.items ? [['▲ ▼', 'Elegir'], ['●', 'Abrir'], sub ? ['◀', 'Volver'] : ['▲', 'Pestañas (desde arriba)']]
     : [['▲ ▼', 'Leer'], sub ? ['◀', 'Volver'] : ['▲', 'Pestañas (desde arriba)']];
   guideEl.innerHTML = g.map(([k, t]) => `<span>${K(k)}${t}</span>`).join('') + '<span class="rot">Arrastra el fondo para girar</span>';
+}
+
+function openLink(url, newTab = true) {
+  const el = document.createElement('a');
+  el.href = url;
+  if (newTab) { el.target = '_blank'; el.rel = 'noopener'; }
+  document.body.appendChild(el); el.click(); el.remove();
 }
 
 function press(k) {

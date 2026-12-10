@@ -51,13 +51,13 @@ const TABS = [
       <h3>Madame Crepe</h3><p class="meta">Ene. 2025 – Mar. 2025 · Atención al cliente y soporte técnico</p><p>Resolví incidencias de conexión y red en los equipos del local.</p>
       <h3>A&amp;G Chavez Asesores</h3><p class="meta">2022 – 2023 · Asistente contable</p><p>Apoyo con el sistema de SUNAT y la organización de documentación contable.</p>`),
     page('Habilidades', `<h3>Lenguajes</h3>${tags(['C#', 'JavaScript', 'Java', 'Python', 'PHP'])}<h3>Web y backend</h3>${tags(['HTML5', 'CSS3', 'Bootstrap 5', 'ASP.NET Web Forms', 'ADO.NET'])}<h3>Bases de datos</h3>${tags(['SQL Server', 'MySQL', 'PostgreSQL', 'MariaDB', 'MongoDB'])}<h3>Herramientas</h3>${tags(['Git', 'GitHub', 'Visual Studio', 'VS Code'])}`),
-    link('Descargar CV (PDF)', () => window.open(LINKS.cv, '_blank'))
+    link('Descargar CV (PDF)', () => openLink(LINKS.cv))
   ]},
   { t: 'Contacto', items: [
-    link('Email', () => location.href = 'mailto:' + LINKS.email),
-    link('WhatsApp', () => window.open('https://wa.me/' + LINKS.tel, '_blank')),
-    link('LinkedIn', () => window.open(LINKS.linkedin, '_blank')),
-    link('GitHub', () => window.open(LINKS.github, '_blank'))
+    link('Email', () => openLink('mailto:' + LINKS.email, false)),
+    link('WhatsApp', () => openLink('https://wa.me/' + LINKS.tel)),
+    link('LinkedIn', () => openLink(LINKS.linkedin)),
+    link('GitHub', () => openLink(LINKS.github))
   ]},
   { t: 'Música', flow: true, music: true, items: [
     song('Entombed', 'Deftones', 'entombed', '#3b4656'),
