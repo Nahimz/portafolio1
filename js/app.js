@@ -98,7 +98,8 @@ function press(k) {
     else view.scrollBy({ top: d * 80, behavior: 'smooth' });
     return;
   }
-  if (k === 'left' || k === 'right') k = k === 'left' ? 'back' : 'ok';
+  if (k === 'left') k = 'back';
+  if (k === 'right') { if (n.items && !n.items[top.i].act) k = 'ok'; else return; }
   if (k === 'ok' && n.music) { playSong(n.items[top.i]); return render(); }
   if (k === 'ok' && n.items) { const it = n.items[top.i]; it.act ? it.act() : (stack.push({ n: it, i: 0 }), render()); }
   else if (k === 'back' && stack.length > 1) { stack.pop(); render(); }
